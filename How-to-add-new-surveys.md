@@ -6,8 +6,8 @@ Before [`dcpo_setup`](https://github.com/fsolt/DCPOtools/blob/master/R/dcpo_setu
 
 Then we've got a bunch of columns that work to identify the country of the survey respondents.
 * `cy_var`: in a big cross-national, multi-wave survey, a variable that identifies the country and year of the respondent.  I'm looking at you WVS `S025`.  In fact, `s025` is the only entry in this column.  Note: all variable names should appear here in lowercase, even if they are capitalized in the original file.
-* `country_var`: In _multi-country_ surveys, the variable that identifies the respondents' countries.  In _single-country_ surveys, the name of that single country. 
-* `cc_origin`: In some multi-country surveys, `country_var` does not include the full country name, either as a string or in its value labels, instead using some common ISO code, e.g., `iso2c`.  Consult [`countrycode`](https://vincentarelbundock.github.io/countrycode/) for all of the possibilities, but I haven't run into anything besides `iso2c` and `iso3c`.
+* `country_var`: In _multi-country_ surveys, the variable that identifies the respondents' countries.  In _single-country_ surveys, the name of that single country. In the vast majority of cases, `country_var` is all you will need to enter.
+* `cc_origin`: In some multi-country surveys, `country_var` does not include the full country name, either as variable's values themselves or in its value labels, instead using some common ISO code, e.g., `iso2c`.  Consult [`countrycode`](https://vincentarelbundock.github.io/countrycode/) for all of the possibilities, but I haven't run into anything besides `iso2c` and `iso3c`.
 * `cc_dict`: 
 * cc_match 
 
