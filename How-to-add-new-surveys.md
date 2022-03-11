@@ -2,7 +2,7 @@
 
 Before [`dcpo_setup`](https://github.com/fsolt/DCPOtools/blob/master/R/dcpo_setup.R) can generate marginals from a survey, that survey needs to be included in the [`surveys_data.csv` spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.csv).[^1]. To make additions to the `surveys_data.csv` spreadsheet, start with the `survey_additions_template.csv` file.  Like `surveys_data`, it includes the following columns:
 
-* `survey`: this is a short, arbitrary code that uniquely identifies the survey.  Ideally, it will have at most, say 8 lowercase letters---but enough to easily bring the project to mind---followed by a four-digit year and, if the survey house is prolific (e.g., Pew), the two-digit month.[^2]
+* `survey`: this is a short, arbitrary code that uniquely identifies the survey.  Ideally, it will have at most, say 8 lowercase letters---but enough to easily bring the project to mind---followed by a four-digit year and, if the survey project is prolific (e.g., Pew), the two-digit month.[^2]
 
 Then we've got a bunch of columns that work to identify the country of the survey respondents.
 * `cy_var`: in a big cross-national, multi-wave survey, a variable that identifies the country and year of the respondent.  I'm looking at you WVS `S025`.  In fact, `s025` is the only entry in this column.  Note: all variable names should appear here in lowercase, even if they are capitalized in the original file.
