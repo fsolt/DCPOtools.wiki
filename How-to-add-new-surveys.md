@@ -12,8 +12,8 @@ Then we've got a bunch of columns that work to identify the country of the surve
 * cc_match 
 
 Then there are the columns to identify the year in which the respondents were surveyed:
-* year 
-* year_var 
+* `year`: when all respondents were surveyed in a single year, that year
+* `year_var`: in a multi-year survey, the variable that identifies the year in which the respondents were surveyed
 * year_dict 
 
 The weight variable:
