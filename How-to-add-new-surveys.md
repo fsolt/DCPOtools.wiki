@@ -1,6 +1,6 @@
 ## Adding new surveys to `surveys_data`
 
-Before [`dcpo_setup`](https://github.com/fsolt/DCPOtools/blob/master/R/dcpo_setup.R) can generate marginals from a survey, that survey needs to be included in the [`surveys_data.csv` spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.csv).[^1]. To make additions to the `surveys_data.csv` spreadsheet, start with the `survey_additions_template.csv` file.  Like `surveys_data`, it includes the following columns:
+Before [`dcpo_setup`](https://github.com/fsolt/DCPOtools/blob/master/R/dcpo_setup.R) can generate marginals from a survey, that survey needs to be included in the [`surveys_data.csv` spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.csv).[^1]. To make additions to the `surveys_data.csv` spreadsheet, start with the [`survey_additions_template.csv`](https://github.com/fsolt/DCPOtools/blob/master/data-raw/survey_additions_template.csv) file.  [Download it](https://raw.githubusercontent.com/fsolt/DCPOtools/master/data-raw/survey_additions_template.csv), rename it, and open it in Excel.  Like `surveys_data`, it includes the following columns:
 
 * `survey`: this is a short, arbitrary code that uniquely identifies the survey.  Ideally, it will have at most, say 8 lowercase letters---but enough to easily bring the project to mind---followed by a four-digit year and, if the survey project is prolific (e.g., Pew), the two-digit month.[^2]
 
@@ -22,15 +22,15 @@ The weight variable:
 
 Finally, we have the variables that locate the survey in the filesystem and provide information on how to get it:
 * `archive`: one of `dataverse`, [`gesis`](https://search.gesis.org/), [`icpsr`](https://www.icpsr.umich.edu/web/pages/), [`pew`](https://www.pewresearch.org/tools-and-resources/), [`roper`](https://ropercenter.cornell.edu), [`ukds`](https://ukdataservice.ac.uk), or, for everything else, `misc`.
-* surv_program 
-* file_id 
-* subfile 
-* `data_link`: dataverse or misc 
-* cb_link 
-* read_ascii_args  
-* link
+* `surv_program`: the stem of the short, arbitrary code used to uniquely identify the survey in `survey`, that is, the letters without the year, month, wave, etc.
+* `file_id`: the name assigned to the survey download by its `archive` (e.g., the `ZA` numbers of `gesis`); for `misc` surveys, just use the `survey` again
+* `subfile`: if the survey's file download includes multiple datafiles, the filename of the one that contains the actual survey data.  This is rarely used.
+* `data_link`: for surveys from `dataverse` or (sometimes) `misc` `archive`s, the url to download the dataset. Prefer `.dta` files first, then SPSS files, then anything but ASCII, then ASCII.
+* `cb_link`: for surveys from `dataverse` or (sometimes) `misc` `archive`s, the url to download the dataset's codebook. 
+* `read_ascii_args`: for survey datasets available only as ASCII, the argument to `ropercenter::read_ascii` that will read the variables needed. (In other words, don't try to get the whole dataset, just what is needed.)
+* `link`: for `misc` surveys without `data_link`s (i.e., links that will immediately download the dataset), a url of a page where the data are available (that is, as close as possible to a `data_link`).
 
-
+Once 
 
 [^1]: Actually, it really needs to be in [`surveys_data.rda`](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.rda), but [it gets there _there_ via the spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data-raw/surveys_data.R).  TMI, I know.  Sorry.
 [^2]: Not all surveys already in `surveys_data` follow this pattern.  Surveys with their own well-known numbering schemes are entered with those schemes: e.g., Eurobarometer 43.1 is `eb431`.  Surveys with fairly comprehensive integrated files end with `_combo`: e.g., the multi-wave World Values Survey file is `wvs_combo`.  These abbreviations are arbitrary, so no big deal, really.  Keeping them fairly consistent will help make things a bit easier when working with them later, though.
