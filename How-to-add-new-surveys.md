@@ -35,4 +35,5 @@ Once
 [^1]: Actually, it really needs to be in [`surveys_data.rda`](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.rda), but [it gets there _there_ via the spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data-raw/surveys_data.R).  TMI, I know.  Sorry.
 [^2]: Not all surveys already in `surveys_data` follow this pattern.  Surveys with their own well-known numbering schemes are entered with those schemes: e.g., Eurobarometer 43.1 is `eb431`.  Surveys with fairly comprehensive integrated files end with `_combo`: e.g., the multi-wave World Values Survey file is `wvs_combo`.  These abbreviations are arbitrary, so no big deal, really.  Keeping them fairly consistent will help make things a bit easier when working with them later, though.
 [^3]: `cc_dict` also needs to be used sometimes with multiwave single-country surveys.  More on this under `year_dict`.
+
 [^4]: Don't worry, when there _is_ such a variable and a single national survey was conducted across years (e.g., from December to February) `dcpo_setup` doesn't split the sample; instead it automatically assigns the entire sample to the modal year.
