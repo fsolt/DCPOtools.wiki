@@ -15,17 +15,17 @@ Then we've got a bunch of columns that work to identify the country of the surve
 Then there are the columns to identify the year in which the respondents were surveyed:
 * `year`: when all respondents were surveyed in a single year, that year.
 * `year_var`: in a multi-year survey, the variable that identifies the year in which the respondents were surveyed.
-* `year_dict`: This is useful in two situations.  First, in some single-year multi-country surveys (*cough* ISSP), the actual year a particular country was surveyed doesn't always line up with the survey's nominal year, and there is not always a variable that indicates when respondents were surveyed.[^4] Second, in some single-country multi-wave surveys, there is a variable that indicates the wave but not the actual year as either a string or a label.  In both cases, we solve this with a two-column `tibble` where `orig` indicates the country _as it appears in `country_var`_ and `dest` indicates the year of the survey.  In the first, multi-country survey case, that's all that needs to be done.  In the second, single-country multi-wave case, the trick is to put the dataset's wave variable into `country_var`, then create a `cc_dict` that assigns _all_ of the values to the single country.  Then the `year_dict` can use the values of `country_var` (the wave variable) in `orig` and the years in `dest` just like in the multi-country case.  Take the two-wave Portuguese Voter Survey `ptvs2016` as an example.  Its `wave` variable goes into `country_var`, `cc_dict` gets `tibble(orig = c(1:2), dest = "Portugal")`, and `year_dict` gets `tibble(orig = c("1", "2"), year = c("2016", "2018"))`.
+* `year_dict`: This is useful in two situations.  First, in some single-year multi-country surveys (*cough* ISSP), the actual year a particular country was surveyed doesn't always line up with the survey's nominal year, and there is not always a variable that indicates when respondents were surveyed.[^4] Second, in some single-country multi-wave surveys, there is a variable that indicates the wave but not the actual year as either a string or a label.  In both cases, we solve this with a two-column `tibble` where `orig` indicates the country _as it appears in `country_var`_ and `dest` indicates the year of the survey.  In the first, multi-country survey case, that's all that needs to be done.  In the second, single-country multi-wave case, the trick is to put the dataset's wave variable into `country_var`, then create a `cc_dict` that assigns _all_ of the values to the single country.  Then the `year_dict` can use the values of `country_var` (the wave variable) in `orig` and the years in `dest` just like in the multi-country case.  Take the two-wave Portuguese Voter Survey `ptvs2016` as an example.  The `country_var` column gets its `wave` variable, `cc_dict` gets `tibble(orig = c(1:2), dest = "Portugal")`, and `year_dict` gets `tibble(orig = c("1", "2"), year = c("2016", "2018"))`.  Note that the values of `orig` in `year_dict` should be given as strings even here where they are numerals.
 
 The weight variable:
 * `wt`: if the survey includes a weight variable, put it here, all in lowercase as usual.  Eurobarometers are tricky because their weight variables rarely include one for both the united UK and united Germany, and sometimes do weird things with included non-member states as well; look at the existing ones for examples of how to manage.  If the survey _doesn't_ include a weight variable, just leave it blank, and `dcpo_setup` will treat the survey as self-weighted (i.e., give every respondent a weight of 1).
 
 Finally, we have the variables that locate the survey in the filesystem and provide information on how to get it:
-* archive 
+* `archive`: one of `dataverse`, [`gesis`](https://search.gesis.org/), [`icpsr`](https://www.icpsr.umich.edu/web/pages/), [`pew`](https://www.pewresearch.org/tools-and-resources/), [`roper`](https://ropercenter.cornell.edu), [`ukds`](https://ukdataservice.ac.uk), or, for everything else, `misc`.
 * surv_program 
 * file_id 
 * subfile 
-* data_link 
+* `data_link`: dataverse or misc 
 * cb_link 
 * read_ascii_args  
 * link
