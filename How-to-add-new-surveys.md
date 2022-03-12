@@ -32,6 +32,7 @@ Finally, we have the variables that locate the survey in the filesystem and prov
 
 So, edit your renamed `survey_additions_template.csv` file to include all the data necessary for the desired new surveys.  Then commit them to the `DCPOtools` repo in the `data-raw` directory, tagging me in your commit message.  I'll get it added to `surveys_data` ASAP.[^5] And that's it! You've added a new survey to `DCPOtools`, and we're all grateful.
 
+### Notes
 [^1]: Actually, it really needs to be in [`surveys_data.rda`](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.rda), but [it gets there _there_ via the spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data-raw/surveys_data.R).  TMI, I know.  Sorry.
 
 [^2]: Not all surveys already in `surveys_data` follow this pattern.  Surveys with their own well-known numbering schemes are entered with those schemes: e.g., Eurobarometer 43.1 is `eb431`.  Surveys with fairly comprehensive integrated files end with `_combo`: e.g., the multi-wave World Values Survey file is `wvs_combo`.  These abbreviations are arbitrary, so no big deal, really.  Keeping them fairly consistent will help make things a bit easier when working with them later, though.
