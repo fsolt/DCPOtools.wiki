@@ -30,7 +30,7 @@ Finally, we have the variables that locate the survey in the filesystem and prov
 * `read_ascii_args`: for survey datasets available only as ASCII, the argument to `ropercenter::read_ascii` that will read the variables needed. (In other words, don't try to get the whole dataset, just what is needed.)
 * `link`: for `misc` surveys without `data_link`s (i.e., links that will immediately download the dataset), a url of a page where the data are available (that is, as close as possible to a `data_link`).
 
-Once 
+So, edit your renamed `survey_additions_template.csv` file to include all the data necessary for the desired new surveys.  Then commit them to the `DCPOtools` repo in the `data-raw` directory, tagging me in your commit message.  I'll get it added to `surveys_data` ASAP.[^5] And that's it! You've added a new survey to `DCPOtools`, and we're all grateful.
 
 [^1]: Actually, it really needs to be in [`surveys_data.rda`](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.rda), but [it gets there _there_ via the spreadsheet](https://github.com/fsolt/DCPOtools/blob/master/data-raw/surveys_data.R).  TMI, I know.  Sorry.
 
@@ -39,3 +39,5 @@ Once
 [^3]: `cc_dict` also needs to be used sometimes with multiwave single-country surveys.  More on this under `year_dict`.
 
 [^4]: Don't worry, when there _is_ such a variable and a single national survey was conducted across years (e.g., from December to February) `dcpo_setup` doesn't split the sample; instead it automatically assigns the entire sample to the modal year.
+
+[^5]: If you need your new surveys sooner, of course, your new file can be passed to the `survey_additions` argument to `dcpo_setup`.
